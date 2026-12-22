@@ -44,10 +44,10 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install setuptools wheel setuptools_scm ninja numpy "pybind11[global]" cmake
           pip install -e . --no-build-isolation
-          pip install pytest pytest-timeout gymnasium scipy ray pre-commit
+          pip install pytest pytest-timeout gymnasium scipy ray pre-commit autoflake
           pip list | grep -iE "^(torch|torchrl|tensordict|ray) "
       - name: tests
-        run: python -m pytest ${{ matrix.tests }} -q --timeout 600 --durations 5
+        run: python -m pytest ${{ matrix.tests }} -q -rs --timeout 600 --durations 5
       - name: lint
         if: always()
         run: |
