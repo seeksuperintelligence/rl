@@ -21,9 +21,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - branch: use-nll-for-stochastic-bc
-            tests:  test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py
-            new: "param_keys or categorical_nll or cross_entropy_batch_dims"
+          - branch: score-boolean-one-hot-actions
+            tests: test/test_distributions.py
+            new: "log_prob_spec_sample"
+          - branch: score-boolean-one-hot-actions
+            tests: test/objectives/test_sac.py test/objectives/test_iql.py test/modules/test_actor.py
+            new: "log_prob_spec_sample"
     steps:
       - uses: actions/checkout@v4
         with:
