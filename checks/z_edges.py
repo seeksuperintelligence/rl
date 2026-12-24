@@ -96,3 +96,11 @@ obs = torch.randn(256, 4); expert = TensorDict(observation=obs, action=(obs @ to
 def clone_policy():
     r = fit(cat, expert); acc = (cat.get_dist(expert.clone()).logits.argmax(-1) == expert["action"]).float().mean().item(); return r, "accuracy", round(acc, 3)
 attempt("cloning a categorical expert (first, last loss)", clone_policy)
+
+from torchrl.modules import Delta, TanhDelta
+for cls in (Delta, TanhDelta):
+    det = ProbabilisticActor(TensorDictModule(nn.Linear(4, 2), ["observation"], ["param"]), in_keys=["param"], distribution_class=cls)
+    attempt(f"{cls.__name__} actor (loss, mse)", lambda: (round(BCLoss(det)(cont.clone())["loss_bc"].item(), 4), round(nn.functional.mse_loss(det(cont.clone())["action"], cont["action"]).item(), 4)))
+    attempt(f"{cls.__name__} fit (first, last loss)", lambda: fit(det, cont))
+for k in (normal, cat, comp):
+    attempt("eval mode grads finite", lambda: (BCLoss(k)((expert if k is cat else cont).clone())["loss_bc"].backward(), all(p.grad is None or p.grad.isfinite().all().item() for p in k.parameters()))[1])

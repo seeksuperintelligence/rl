@@ -21,12 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - branch: score-boolean-one-hot-actions
-            tests: test/test_distributions.py test/objectives/test_sac.py test/objectives/test_iql.py test/objectives/test_ppo.py test/objectives/test_ppo.py test/modules/test_actor.py
-            new: "log_prob_spec_sample"
           - branch: try-bc-composite
             tests: test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py test/objectives/test_diffusion_bc.py
-            new: "param_keys or categorical_nll or composite_nll or cross_entropy_batch_dims"
+            new: "param_keys or categorical_nll or composite_nll or cross_entropy_batch_dims or delta_actor"
     steps:
       - uses: actions/checkout@v4
         with:
