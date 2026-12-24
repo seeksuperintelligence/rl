@@ -17,6 +17,7 @@ jobs:
       matrix:
         include:
           - {repo: pytorch/rl, ref: main}
+          - {repo: seeksuperintelligence/rl, ref: mark-only-last-step-truncated}
     steps:
       - uses: actions/checkout@v4
         with:

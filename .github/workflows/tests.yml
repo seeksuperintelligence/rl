@@ -21,9 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - branch: try-bc-composite
-            tests: test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py test/objectives/test_diffusion_bc.py
-            new: "param_keys or categorical_nll or composite_nll or cross_entropy_batch_dims or delta_actor"
+          - branch: mark-only-last-step-truncated
+            tests: test/test_trainer.py
+            new: "flatten_truncates_last_step"
     steps:
       - uses: actions/checkout@v4
         with:
