@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - branch: use-nll-for-stochastic-bc
-            tests: test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py
+            tests:  test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py
             new: "param_keys or categorical_nll or cross_entropy_batch_dims"
     steps:
       - uses: actions/checkout@v4
