@@ -17,8 +17,6 @@ jobs:
       matrix:
         include:
           - {repo: pytorch/rl, ref: main}
-          - {repo: seeksuperintelligence/rl, ref: try-bc-composite}
-          - {repo: seeksuperintelligence/rl, ref: score-boolean-one-hot-actions}
     steps:
       - uses: actions/checkout@v4
         with:
