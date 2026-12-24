@@ -1,0 +1,36 @@
+name: fork checks
+
+on:
+  push:
+    branches: [fork-tests]
+    paths: ["checks/**", ".github/workflows/checks.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: checks_src
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: pytorch/rl
+          ref: main
+          path: rl
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q setuptools wheel setuptools_scm ninja numpy "pybind11[global]" cmake
+          pip install -q -e rl --no-build-isolation
+          pip install -q gymnasium scipy
+      - name: run
+        run: for f in checks_src/checks/*.py; do echo "## $f"; python -W ignore "$f" || true; done

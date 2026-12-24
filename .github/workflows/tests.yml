@@ -3,6 +3,7 @@ name: fork tests
 on:
   push:
     branches: [fork-tests]
+    paths: [".github/workflows/tests.yml"]
 
 permissions:
   contents: read
