@@ -21,14 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - branch: mask-td3bc-actor-terms
-            tests: test/objectives/test_ddpg.py
-          - branch: save-redq-target-entropy
-            tests: test/objectives/test_sac.py
-          - branch: fix-ray-transform-calls
-            tests: test/transforms/test_module_transforms.py
-          - branch: fix-broken-error-messages
-            tests: test/objectives/test_cql.py test/objectives/test_dqn.py
+          - branch: use-nll-for-stochastic-bc
+            tests: test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py
+            new: "param_keys or categorical_nll or cross_entropy_batch_dims"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,3 +52,8 @@ jobs:
         if: always()
         run: |
           pre-commit run --files $(git diff --name-only upstream/main...HEAD)
+      - name: new tests on main code
+        if: always()
+        run: |
+          git checkout -q upstream/main -- torchrl
+          python -m pytest ${{ matrix.tests }} -k "${{ matrix.new }}" -q --timeout 600 || true
