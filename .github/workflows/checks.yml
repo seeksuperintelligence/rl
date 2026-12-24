@@ -12,6 +12,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {repo: pytorch/rl, ref: main}
+          - {repo: seeksuperintelligence/rl, ref: use-nll-for-stochastic-bc}
+          - {repo: seeksuperintelligence/rl, ref: score-boolean-one-hot-actions}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,8 +26,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: pytorch/rl
-          ref: main
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
           path: rl
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -31,6 +38,6 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q setuptools wheel setuptools_scm ninja numpy "pybind11[global]" cmake
           pip install -q -e rl --no-build-isolation
-          pip install -q gymnasium scipy
+          pip install -q gymnasium scipy pytest
       - name: run
         run: for f in checks_src/checks/*.py; do echo "## $f"; python -W ignore "$f" || true; done
