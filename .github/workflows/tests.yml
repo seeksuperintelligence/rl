@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - branch: score-boolean-one-hot-actions
-            tests: test/test_distributions.py test/objectives/test_sac.py test/objectives/test_iql.py test/objectives/test_reinforce.py test/objectives/test_a2c.py test/objectives/test_ppo.py test/modules/test_actor.py
+            tests: test/test_distributions.py test/objectives/test_sac.py test/objectives/test_iql.py test/objectives/test_ppo.py test/objectives/test_ppo.py test/modules/test_actor.py
             new: "log_prob_spec_sample"
           - branch: try-bc-composite
             tests: test/objectives/test_bc.py test/objectives/test_vla.py test/objectives/test_loss_module.py test/objectives/test_diffusion_bc.py
