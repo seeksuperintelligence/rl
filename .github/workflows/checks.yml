@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - {repo: pytorch/rl, ref: main}
-          - {repo: seeksuperintelligence/rl, ref: mark-only-last-step-truncated}
+          - {repo: seeksuperintelligence/rl, ref: score-boolean-one-hot-actions}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,7 +28,14 @@ jobs:
           repository: ${{ matrix.repo }}
           ref: ${{ matrix.ref }}
           path: rl
+          fetch-depth: 0
           persist-credentials: false
+      - name: merge upstream main
+        working-directory: rl
+        run: |
+          git fetch -q https://github.com/pytorch/rl.git main
+          git -c user.name=ci -c user.email=ci@localhost merge -q FETCH_HEAD
+          git log -1 --format=%H FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
