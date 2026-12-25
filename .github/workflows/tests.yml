@@ -21,9 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - branch: mark-only-last-step-truncated
-            tests: test/test_trainer.py
-            new: "flatten_truncates_last_step"
+          - branch: score-boolean-one-hot-actions
+            tests: test/test_distributions.py test/objectives/test_sac.py test/objectives/test_iql.py test/objectives/test_ppo.py test/modules/test_actor.py
+            new: "log_prob_spec_sample"
     steps:
       - uses: actions/checkout@v4
         with:
